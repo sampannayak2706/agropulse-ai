@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Outfit", sans-serif;
+  
+  --color-brand-bg: var(--bg-primary);
+  --color-brand-surface: var(--bg-surface);
+  --color-brand-border: var(--border-primary);
+  --color-brand-text: var(--text-primary);
+  --color-brand-text-muted: var(--text-secondary);
+  
+  --radius-3xl: 1.5rem;
+  --radius-4xl: 2rem;
+  --radius-5xl: 2.5rem;
+}
+
+:root {
+  --bg-primary: #f8fafc;
+  --bg-surface: #ffffff;
+  --border-primary: rgba(0, 0, 0, 0.05);
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
+}
+
+.dark {
+  --bg-primary: #090B0A;
+  --bg-surface: rgba(255, 255, 255, 0.05);
+  --border-primary: rgba(255, 255, 255, 0.1);
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+}
+
+@layer base {
+  body {
+    @apply antialiased text-brand-text bg-brand-bg transition-colors duration-300;
+  }
+}
+
+.glass-card {
+  @apply bg-brand-surface border border-brand-border backdrop-blur-md transition-all duration-300;
+}
+
+.glass-header {
+  @apply bg-black/40 border-b border-brand-border backdrop-blur-md;
+}
+
+.sidebar-link-active {
+  @apply bg-emerald-600/20 text-emerald-400 border border-emerald-500/30;
+}

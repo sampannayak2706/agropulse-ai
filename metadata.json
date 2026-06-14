@@ -1,0 +1,6 @@
+{
+  "name": "AgroPulse AI: Smart Crop Health & Yield Monitor",
+  "description": "A professional AI-powered agricultural monitoring platform that uses computer vision to detect crop diseases, analyze health, and predict yield metrics for farmers.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API", "AI Crop Analysis", "Yield Prediction", "Real-time Disease Detection", "Farmer Dashboard"]
+}

@@ -1,0 +1,48 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["farmer", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "email", "role"]
+    },
+    "CropAnalysis": {
+      "title": "Crop Analysis",
+      "description": "AI analysis result for a crop image",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "cropType": { "type": "string" },
+        "diseaseName": { "type": "string" },
+        "confidence": { "type": "number" },
+        "healthScore": { "type": "number" },
+        "growthPercentage": { "type": "number" },
+        "yieldPrediction": { "type": "string" },
+        "fruitMaturity": { "type": "string" },
+        "treatment": { "type": "string" },
+        "recommendations": { "type": "array", "items": { "type": "string" } },
+        "summary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "imageUrl", "cropType", "diseaseName", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/analyses/{analysisId}": {
+      "schema": "CropAnalysis",
+      "description": "Crop health analyses"
+    }
+  }
+}
